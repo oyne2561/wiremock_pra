@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "田中太郎",
+    "email": "tanaka@example.com",
+    "department": "開発部",
+    "role": "エンジニア"
+  },
+  {
+    "id": 2,
+    "name": "佐藤花子",
+    "email": "sato@example.com",
+    "department": "営業部",
+    "role": "営業担当"
+  },
+  {
+    "id": 3,
+    "name": "鈴木次郎",
+    "email": "suzuki@example.com",
+    "department": "マーケティング部",
+    "role": "マーケター"
+  },
+  {
+    "id": 4,
+    "name": "高橋美咲",
+    "email": "takahashi@example.com",
+    "department": "開発部",
+    "role": "シニアエンジニア"
+  },
+  {
+    "id": 5,
+    "name": "山田健太",
+    "email": "yamada@example.com",
+    "department": "人事部",
+    "role": "人事担当"
+  }
+]

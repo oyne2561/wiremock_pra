@@ -1,0 +1,47 @@
+{
+  "mappings": [
+    {
+      "name": "User Not Found (404)",
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPattern": "/api/users/999[0-9]+"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"error\": \"User not found\", \"code\": \"USER_NOT_FOUND\", \"message\": \"指定されたユーザーは存在しません\", \"timestamp\": \"{{now}}\"}"
+      }
+    },
+    {
+      "name": "Server Error Test (500)",
+      "request": {
+        "method": "POST",
+        "url": "/api/error-test"
+      },
+      "response": {
+        "status": 500,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"error\": \"Internal Server Error\", \"message\": \"サーバー内部エラーが発生しました\", \"timestamp\": \"{{now}}\", \"path\": \"/api/error-test\"}"
+      }
+    },
+    {
+      "name": "Unauthorized Access (401)",
+      "request": {
+        "method": "GET",
+        "url": "/api/admin/secret"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"error\": \"Unauthorized\", \"message\": \"認証が必要です\", \"timestamp\": \"{{now}}\"}"
+      }
+    }
+  ]
+}

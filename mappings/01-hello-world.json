@@ -1,0 +1,14 @@
+{
+  "name": "Hello World API",
+  "request": {
+    "method": "GET",
+    "url": "/api/hello"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\": \"Hello, WireMock!\", \"timestamp\": \"{{now}}\", \"source\": \"file-based\"}"
+  }
+}

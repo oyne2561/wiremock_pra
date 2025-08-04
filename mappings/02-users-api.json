@@ -1,0 +1,60 @@
+{
+  "mappings": [
+    {
+      "name": "Get User List",
+      "request": {
+        "method": "GET",
+        "url": "/api/users"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "users-list.json"
+      }
+    },
+    {
+      "name": "Get User by ID",
+      "request": {
+        "method": "GET",
+        "urlPattern": "/api/users/([0-9]+)"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"id\": {{request.pathSegments.[2]}}, \"name\": \"ユーザー{{request.pathSegments.[2]}}\", \"email\": \"user{{request.pathSegments.[2]}}@example.com\", \"department\": \"{{randomValue type='ALPHANUMERIC' length=8}}部\"}"
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "url": "/api/users",
+        "headers": {
+          "Content-Type": {
+            "equalTo": "application/json"
+          }
+        },
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$.name"
+          },
+          {
+            "matchesJsonPath": "$.email"
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json",
+          "Location": "/api/users/{{randomValue length=6 type='NUMERIC'}}"
+        },
+        "body": "{\"id\": {{randomValue length=6 type='NUMERIC'}}, \"name\": \"{{jsonPath request.body '$.name'}}\", \"email\": \"{{jsonPath request.body '$.email'}}\", \"created_at\": \"{{now}}\", \"source\": \"file-based\"}"
+      }
+    }
+  ]
+}
