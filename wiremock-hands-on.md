@@ -74,7 +74,6 @@ time curl http://localhost:8080/api/random-delay | jq  # ランダム遅延
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "hello-world",
     "name": "Hello World API",
     "request": {
       "method": "GET",
@@ -100,7 +99,6 @@ curl http://localhost:8080/api/hello | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "get-user-123",
     "name": "Get User 123",
     "request": {
       "method": "GET",
@@ -127,8 +125,13 @@ curl http://localhost:8080/api/users/123 | jq
 # jq '| {id: .id, name: .name, ...}': 必要なフィールドのみ抽出して新しいオブジェクト作成
 curl http://localhost:8080/__admin/mappings | jq '.mappings[] | {id: .id, name: .name, method: .request.method, url: .request.url}'
 
-# 特定のマッピングの詳細を確認
-curl http://localhost:8080/__admin/mappings/hello-world | jq
+# 特定の名前のマッピングIDを取得
+curl http://localhost:8080/__admin/mappings | jq -r '.mappings[] | select(.name == "Hello World API") | .id'
+
+# 特定のマッピングの詳細を確認（実際のUUIDに置き換えて実行）
+# 例: curl http://localhost:8080/__admin/mappings/a30f5e78-c2c6-4347-9b89-e29ee09a9b2d | jq
+# 実際のIDを確認してから実行してください
+curl http://localhost:8080/__admin/mappings | jq '.mappings[0]'
 ```
 
 ---
@@ -142,7 +145,6 @@ curl http://localhost:8080/__admin/mappings/hello-world | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "get-any-user",
     "name": "Get Any User",
     "request": {
       "method": "GET",
@@ -170,7 +172,6 @@ curl http://localhost:8080/api/users/999 | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "create-user",
     "name": "Create User",
     "request": {
       "method": "POST",
@@ -193,9 +194,9 @@ curl -X POST http://localhost:8080/__admin/mappings \
       "status": 201,
       "headers": {
         "Content-Type": "application/json",
-        "Location": "/api/users/{{randomValue length=6 type=\"NUMERIC\"}}"
+        "Location": "/api/users/{{randomValue length=6 type='NUMERIC'}}"
       },
-      "body": "{\"id\": {{randomValue length=6 type=\"NUMERIC\"}}, \"name\": \"{{jsonPath request.body \"$.name\"}}\", \"email\": \"{{jsonPath request.body \"$.email\"}}\", \"created_at\": \"{{now}}\"}"
+      "body": "{\"id\": {{randomValue length=6 type='NUMERIC'}}, \"name\": \"{{jsonPath request.body '$.name'}}\", \"email\": \"{{jsonPath request.body '$.email'}}\", \"created_at\": \"{{now}}\"}"
     }
   }'
 
@@ -244,7 +245,6 @@ curl http://localhost:8080/__admin/requests/unmatched | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "user-not-found",
     "name": "User Not Found",
     "request": {
       "method": "GET",
@@ -270,7 +270,6 @@ curl http://localhost:8080/api/users/9999 | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "server-error",
     "name": "Server Error",
     "request": {
       "method": "POST",
@@ -300,7 +299,6 @@ curl -X POST http://localhost:8080/api/users/error-test | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "slow-api",
     "name": "Slow API",
     "request": {
       "method": "GET",
@@ -328,7 +326,6 @@ time curl http://localhost:8080/api/slow | jq
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "random-delay-api",
     "name": "Random Delay API",
     "request": {
       "method": "GET",
@@ -369,7 +366,6 @@ curl -X POST http://localhost:8080/__admin/scenarios/reset
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "login-required",
     "name": "Login Required",
     "scenarioName": "user-session",
     "requiredScenarioState": "Started",
@@ -390,7 +386,6 @@ curl -X POST http://localhost:8080/__admin/mappings \
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "login-success",
     "name": "Login Success",
     "scenarioName": "user-session",
     "requiredScenarioState": "Started",
@@ -412,7 +407,6 @@ curl -X POST http://localhost:8080/__admin/mappings \
 curl -X POST http://localhost:8080/__admin/mappings \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "profile-after-login",
     "name": "Profile After Login",
     "scenarioName": "user-session",
     "requiredScenarioState": "LoggedIn",
@@ -471,11 +465,12 @@ curl http://localhost:8080/__admin/mappings | jq '.mappings[] | {
 ### 18. 特定のマッピングの更新
 
 ```bash
-# hello-worldマッピングを更新
-curl -X PUT http://localhost:8080/__admin/mappings/hello-world \
+# マッピングを更新（実際のUUIDに置き換えて実行）
+# 例: curl -X PUT http://localhost:8080/__admin/mappings/a30f5e78-c2c6-4347-9b89-e29ee09a9b2d \
+# 実際のIDを確認してから実行してください
+curl -X PUT http://localhost:8080/__admin/mappings/{MAPPING_UUID} \
   -H "Content-Type: application/json" \
   -d '{
-    "id": "hello-world",
     "name": "Updated Hello World API",
     "request": {
       "method": "GET",
@@ -498,8 +493,10 @@ curl http://localhost:8080/api/hello | jq
 ### 19. 特定のマッピングの削除
 
 ```bash
-# slow-apiマッピングを削除
-curl -X DELETE http://localhost:8080/__admin/mappings/slow-api
+# マッピングを削除（実際のUUIDに置き換えて実行）
+# 例: curl -X DELETE http://localhost:8080/__admin/mappings/2d6d456f-82ee-49f4-8801-597d98f9c409
+# 実際のIDを確認してから実行してください
+curl -X DELETE http://localhost:8080/__admin/mappings/{MAPPING_UUID}
 
 # 削除確認（404が返される）
 curl http://localhost:8080/api/slow
